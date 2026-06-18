@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Official Bestie Status Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:    #1C1A18;
+  --paper:  #F5F0E8;
+  --paper2: #EDE8DC;
+  --rose:   #E8453C;
+  --blush:  #F2C4C0;
+  --sage:   #4A7C59;
+  --sage-l: #C8DDCF;
+  --gold:   #C9960A;
+  --gold-l: #F5E4A8;
+  --muted:  #8A8070;
+  --rule:   rgba(28,26,24,0.12);
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  min-height:100vh;
+  /* subtle graph paper texture */
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+
+/* ── WRAPPER ── */
+.page{
+  max-width:860px;
+  margin:0 auto;
+  padding:24px 20px 40px;
+}
+
+/* ── HEADER BAR ── */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 14px;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:10px;
+  margin-bottom:20px;
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.06em;
+}
+.topbar-brand{font-weight:700;color:#fff}
+.live-badge{
+  display:flex;align-items:center;gap:6px;
+  color:rgba(255,255,255,0.6);
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#7FFFD4;
+  animation:blink 1.4s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ── HERO ── */
+.hero{
+  background:var(--rose);
+  border-radius:14px;
+  padding:28px 28px 24px;
+  margin-bottom:16px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:'♡';
+  position:absolute;
+  right:24px;top:50%;
+  transform:translateY(-50%);
+  font-size:88px;
+  opacity:0.08;
+  line-height:1;
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-block;
+  background:rgba(0,0,0,0.15);
+  color:#fff;
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:100px;
+  margin-bottom:12px;
+}
+.hero h1{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(1.9rem,5vw,3rem);
+  line-height:1.1;
+  color:#fff;
+  max-width:520px;
+  margin-bottom:10px;
+}
+.hero h1 em{font-style:italic;opacity:0.85}
+.hero-sub{
+  color:rgba(255,255,255,0.82);
+  font-size:13px;
+  max-width:420px;
+  font-weight:400;
+  margin-bottom:16px;
+  line-height:1.6;
+}
+.btn-hero{
+  display:inline-block;
+  background:#fff;
+  color:var(--rose);
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:10px 20px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform 0.15s,opacity 0.15s;
+}
+.btn-hero:hover{transform:translateY(-2px);opacity:0.92}
+
+/* ── GRID LAYOUT ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.span-2{grid-column:span 2}
+
+/* ── CARD BASE ── */
+.card{
+  background:var(--paper2);
+  border:1px solid var(--rule);
+  border-radius:12px;
+  padding:18px 16px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ── STATS SECTION ── */
+.section-eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.section-eyebrow::after{
+  content:'';flex:1;
+  height:1px;background:var(--rule);
+}
+
+.stat-card{border-top:3px solid transparent}
+.stat-card.c-rose{border-top-color:var(--rose);background:#FDF0EF}
+.stat-card.c-sage{border-top-color:var(--sage);background:#EEF4F0}
+.stat-card.c-gold{border-top-color:var(--gold);background:#FBF6E6}
+
+.stat-num{
+  font-family:'Space Mono',monospace;
+  font-size:2rem;
+  font-weight:700;
+  line-height:1;
+  margin-bottom:4px;
+}
+.stat-card.c-rose .stat-num{color:var(--rose)}
+.stat-card.c-sage .stat-num{color:var(--sage)}
+.stat-card.c-gold .stat-num{color:var(--gold)}
+
+.stat-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.stat-note{font-size:11px;color:var(--muted);line-height:1.45;font-style:italic}
+
+.stat-bar{height:3px;background:var(--rule);border-radius:2px;margin-top:10px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:2px;animation:fillup 1.8s ease forwards}
+.stat-card.c-rose .stat-bar-fill{background:var(--rose)}
+.stat-card.c-sage .stat-bar-fill{background:var(--sage)}
+.stat-card.c-gold .stat-bar-fill{background:var(--gold)}
+@keyframes fillup{from{width:0%}}
+
+/* ── CARE SECTION ── */
+.care-card{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px 14px;
+}
+.care-icon{
+  font-size:1.3rem;
+  flex-shrink:0;
+  line-height:1;
+  margin-top:1px;
+}
+.care-title{font-size:12px;font-weight:700;margin-bottom:3px;color:var(--ink)}
+.care-body{font-size:11.5px;color:var(--muted);line-height:1.55}
+.care-body em{color:var(--ink);font-style:italic;font-weight:500}
+
+/* ── BIG ACCENT CARD ── */
+.accent-card{
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:12px;
+  padding:20px 22px;
+  margin-bottom:14px;
+}
+.accent-card .label{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--sage-l);
+  margin-bottom:10px;
+  display:block;
+}
+.accent-card p{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(1rem,2.5vw,1.4rem);
+  line-height:1.55;
+  color:#fff;
+}
+.accent-card p em{color:var(--blush);font-style:italic}
+.accent-card p strong{color:var(--gold-l);font-style:normal}
+
+/* ── EMERGENCY BUTTON ── */
+.emergency-section{
+  background:var(--blush);
+  border-radius:12px;
+  padding:20px 20px;
+  margin-bottom:14px;
+  text-align:center;
+}
+.emergency-section .label{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--rose);
+  display:block;
+  margin-bottom:8px;
+}
+.emergency-section h3{
+  font-family:'Instrument Serif',serif;
+  font-size:1.3rem;
+  margin-bottom:6px;
+  color:var(--ink);
+}
+.emergency-section .sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:14px;
+  max-width:400px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.btn-emergency{
+  background:var(--rose);
+  color:#fff;
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:12px 24px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  transition:transform 0.15s,background 0.15s;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.btn-emergency:hover{background:#C93530;transform:translateY(-2px)}
+.btn-emergency:active{transform:scale(0.97)}
+
+.comfort-box{
+  margin-top:14px;
+  background:#fff;
+  border-radius:10px;
+  padding:16px 18px;
+  text-align:left;
+  max-width:520px;
+  margin-left:auto;
+  margin-right:auto;
+  display:none;
+  animation:fadeup 0.35s ease forwards;
+}
+.comfort-box.show{display:block}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.comfort-box .c-label{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--rose);
+  margin-bottom:6px;
+  display:block;
+}
+.comfort-box p{font-size:13px;color:var(--ink);line-height:1.65}
+.comfort-box .c-count{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:8px;
+  display:block;
+  font-style:italic;
+}
+
+/* ── FOOTER ── */
+.footer-card{
+  background:var(--sage);
+  border-radius:12px;
+  padding:24px 24px 20px;
+  text-align:center;
+  color:#fff;
+}
+.footer-card .f-glyph{font-size:2rem;display:block;margin-bottom:10px}
+.footer-card h2{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(1.3rem,3vw,1.8rem);
+  line-height:1.2;
+  margin-bottom:10px;
+  color:#fff;
+}
+.footer-card h2 em{font-style:italic;color:var(--gold-l)}
+.footer-card p{
+  font-size:13px;
+  line-height:1.7;
+  color:rgba(255,255,255,0.82);
+  max-width:500px;
+  margin:0 auto 14px;
+}
+.footer-card p strong{color:#fff;font-weight:600}
+.footer-sig{
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+  border-top:1px solid rgba(255,255,255,0.15);
+  padding-top:12px;
+  margin-top:6px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .grid-4{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-2{grid-template-columns:1fr}
+  .span-2{grid-column:span 1}
+}
+@media(max-width:420px){
+  .grid-3,.grid-4{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <span class="topbar-brand">BESTIE.REPORT</span>
+    <span class="live-badge"><span class="dot"></span> Feelings: Live & Unfiltered</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">🔒 Classified — For Your Eyes Only</div>
+    <h1>You Have Occupied<br/><em>Significant</em> Real Estate<br/>In My Brain</h1>
+    <p class="hero-sub">An official, data-backed, mildly embarrassing report on exactly how much I think about you. Peer-reviewed. Completely undeniable.</p>
+    <a href="#emergency" class="btn-hero">📋 Read the Full Report</a>
+  </div>
+
+  <!-- STATS -->
+  <div class="section-eyebrow">Live Telemetry — Current Readings</div>
+  <div class="grid-4" style="margin-bottom:14px">
+
+    <div class="card stat-card c-rose">
+      <div class="stat-num" id="brain-pct">94%</div>
+      <div class="stat-title">Brain Space — You</div>
+      <div class="stat-note">The other 6% is food & mild panic.</div>
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:94%"></div></div>
+    </div>
+
+    <div class="card stat-card c-sage">
+      <div class="stat-num" id="miss-hrs">7.3</div>
+      <div class="stat-title">Hrs Missing You Today</div>
+      <div class="stat-note">It's not even evening. Grim.</div>
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:73%"></div></div>
+    </div>
+
+    <div class="card stat-card c-gold">
+      <div class="stat-num">∞</div>
+      <div class="stat-title">Memes Sent, Zero Regrets</div>
+      <div class="stat-note">Ongoing. Escalating.</div>
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:100%"></div></div>
+    </div>
+
+    <div class="card stat-card c-rose">
+      <div class="stat-num">0</div>
+      <div class="stat-title">Days I Didn't Think of You</div>
+      <div class="stat-note">Not a boast. A medical situation.</div>
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:2%"></div></div>
+    </div>
+
+  </div>
+
+  <!-- CARE GRID -->
+  <div class="section-eyebrow">Why I Actually, Genuinely Care</div>
+  <div class="grid-3" style="margin-bottom:14px">
+
+    <div class="card care-card">
+      <div class="care-icon">📡</div>
+      <div>
+        <div class="care-title">Always Half-Listening for You</div>
+        <div class="care-body">A corner of my brain is permanently on bestie-alert. You don't have to earn my attention — <em>you already have it.</em></div>
+      </div>
+    </div>
+
+    <div class="card care-card">
+      <div class="care-icon">🛡️</div>
+      <div>
+        <div class="care-title">I Defend First, Ask Later</div>
+        <div class="care-body">Anyone speaks badly about you? I go unreasonably calm in a way that is <em>far more threatening.</em></div>
+      </div>
+    </div>
+
+    <div class="card care-card">
+      <div class="care-icon">🌡️</div>
+      <div>
+        <div class="care-title">I Know Your Flavour of "Fine"</div>
+        <div class="care-body">The tired-fine. The sad-fine. The fake-laughing-fine. <em>I see you. I always do.</em></div>
+      </div>
+    </div>
+
+    <div class="card care-card">
+      <div class="care-icon">📦</div>
+      <div>
+        <div class="care-title">Your Bad Days Don't Scare Me</div>
+        <div class="care-body">The messy, overwhelmed version of you — I'm not going anywhere. <em>That's a promise, not a nicety.</em></div>
+      </div>
+    </div>
+
+    <div class="card care-card">
+      <div class="care-icon">🎉</div>
+      <div>
+        <div class="care-title">Your Wins Are My Wins</div>
+        <div class="care-body">When something good happens to you, I feel it in my chest. I am your <em>most embarrassingly enthusiastic hype person.</em></div>
+      </div>
+    </div>
+
+    <div class="card care-card">
+      <div class="care-icon">💌</div>
+      <div>
+        <div class="care-title">I Remember the Small Things</div>
+        <div class="care-body">The thing you mentioned that scared you. The dream you said felt stupid to share. <em>I stored it. Because it matters to me too.</em></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ACCENT QUOTE -->
+  <div class="accent-card">
+    <span class="label">📍 On the Distance</span>
+    <p>We are not <em>"close in heart but far apart"</em> — we are just far apart, and I intend to complain about it <strong>creatively and at length</strong> until the situation is resolved. The bond? <em>Completely, stubbornly, infuriatingly unaffected.</em></p>
+  </div>
+
+  <!-- EMERGENCY BUTTON -->
+  <div class="emergency-section" id="emergency">
+    <span class="label">24/7 Support Infrastructure</span>
+    <h3>The Emergency Comfort Button™</h3>
+    <p class="sub">For the exact moment you miss me and need immediate, scientifically-formulated emotional support. Press as many times as required.</p>
+    <button class="btn-emergency" onclick="dispenseComfort()">
+      <span>🚨</span><span>I Miss You Right Now</span>
+    </button>
+    <div class="comfort-box" id="comfort-box">
+      <span class="c-label" id="c-label">Incoming Transmission</span>
+      <p id="c-text"></p>
+      <span class="c-count" id="c-count"></span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-card">
+    <span class="f-glyph">🧭</span>
+    <h2>You Are <em>Not Optional</em> To Me</h2>
+    <p>Not a placeholder. Not a "when I have time" person. You are <strong>a constant</strong> — the kind I think about mid-laugh because I wish you were there. The distance is dumb. The time zones are dumb. <strong>You? Irreplaceable. Come back soon. Or I'm coming to get you.</strong></p>
+    <div class="footer-sig">Built with absurd love & mild sleep deprivation — just for you ♡</div>
+  </div>
+
+</div><!-- end .page -->
+
+<script>
+// Animate counters on load
+function animCount(el, to, dec, dur){
+  const s=performance.now();
+  (function tick(now){
+    const t=Math.min((now-s)/dur,1);
+    const e=1-Math.pow(1-t,3);
+    el.textContent=(to*e).toFixed(dec);
+    if(t<1)requestAnimationFrame(tick);
+  })(performance.now());
+}
+animCount(document.getElementById('brain-pct'),94,0,1800);
+animCount(document.getElementById('miss-hrs'),7.3,1,2000);
+
+// Slowly tick miss hours up
+setInterval(()=>{
+  const el=document.getElementById('miss-hrs');
+  const v=parseFloat(el.textContent);
+  if(v<23.9) el.textContent=(v+0.1).toFixed(1);
+},20000);
+
+// Emergency messages
+const msgs=[
+  {l:"Incoming Transmission",t:"Hey. I know. I miss you too — stupidly, embarrassingly, send-a-random-voice-note-at-11pm levels of missing you. You're not alone in this. Not even a little bit."},
+  {l:"Signal Authenticated",t:"Right now I would drop everything to sit next to you and say absolutely nothing for an hour. The silence with you is better than most conversations with anyone else."},
+  {l:"Feelings Detected. Responding.",t:"Imagine us right now, doing the bit. You know the one. We'd be crying laughing and absolutely nobody else would understand why. That's ours. Nobody can take that."},
+  {l:"Priority: You Are Loved",t:"Someone, right now, in another part of the world, is proud of you. Not vaguely. In a 'I know exactly how hard you work and it deserves to be witnessed' kind of way. That's me. Hi."},
+  {l:"Support Package Deployed",t:"Miss you. Want a snack? I'd bring you one if I could. I can't. Geography is a personal enemy. But the thought? Very warm. Fully yours."},
+  {l:"You're My Favourite. Final Answer.",t:"Not my favourite long-distance friend. Not my favourite friend from anywhere. My favourite. Full stop. No asterisk. The ranking is settled and it's not close."}
+];
+let n=0;
+function dispenseComfort(){
+  const box=document.getElementById('comfort-box');
+  box.classList.remove('show');
+  void box.offsetWidth;
+  const m=msgs[n%msgs.length]; n++;
+  document.getElementById('c-label').textContent=m.l;
+  document.getElementById('c-text').textContent=m.t;
+  document.getElementById('c-count').textContent=
+    n===1?"First press. The care here is real."
+        :`Pressed ${n} times. No judgement — I'd press it too.`;
+  box.classList.add('show');
+}
+</script>
+</body>
+</html>
